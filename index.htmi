@@ -1,1 +1,68 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامه کارهای من</title>
+<style>
+body {
+  font-family: Tahoma, sans-serif;
+  background: #eeeaff;
+  padding: 25px 12px;
+}
+.app {
+  max-width: 420px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+h1 { color: #6845c5; }
+input {
+  width: 65%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+button {
+  padding: 12px;
+  background: #6845c5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+li {
+  text-align: right;
+  padding: 12px;
+  margin: 8px 0;
+  background: #f2efff;
+  border-radius: 8px;
+}
+.done { text-decoration: line-through; color: gray; }
+</style>
+</head>
+<body>
+<div class="app">
+<h1>🌸 کارهای من</h1>
+<p>به برنامه خودت خوش آمدی!</p>
+<input id="task" placeholder="کار جدید بنویس...">
+<button onclick="addTask()">افزودن</button>
+<ul id="list"></ul>
+</div>
+<script>
+function addTask() {
+  const input = document.getElementById('task');
+  if (!input.value.trim()) return;
+  const li = document.createElement('li');
+  li.textContent = '☐ ' + input.value;
+  li.onclick = function() {
+    li.classList.toggle('done');
+  };
+  document.getElementById('list').appendChild(li);
+  input.value = '';
+}
+</script>
+</body>
+</html>
